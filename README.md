@@ -6,13 +6,15 @@
 ![Firebase](https://img.shields.io/badge/Firebase-Auth%20%26%20Firestore-ffca28?style=for-the-badge&logo=firebase&logoColor=DD2C00)
 ![License](https://img.shields.io/badge/Status-Academic%20Project-4c1?style=for-the-badge)
 
-Το **Θέατρο App** είναι μια κινηματογραφική εφαρμογή κρατήσεων θεατρικών εισιτηρίων για iOS και Android, υλοποιημένη με Expo και React Native. Οι χρήστες μπορούν να εξερευνήσουν παραστάσεις, να δουν αναλυτικές πληροφορίες, να επιλέξουν καθίσματα μέσω διαδραστικού seat map και να διαχειριστούν τις κρατήσεις τους, ενώ οι διαχειριστές (admins) εποπτεύουν χρήστες και layouts θεάτρων. Το backend βασίζεται σε Firebase Authentication & Cloud Firestore με persistence μέσω AsyncStorage.
+> **English summary:** Theater App is a cross-platform (iOS / Android) theater ticket booking app built with Expo, React Native and Firebase. Users browse shows, pick seats on an interactive seat map and manage their bookings; admins manage users, roles and theater layouts. Authentication supports user / admin roles and blocked accounts.
+
+Το **Θέατρο App** είναι μια εφαρμογή κρατήσεων θεατρικών εισιτηρίων για iOS και Android, υλοποιημένη με Expo και React Native. Οι χρήστες μπορούν να εξερευνήσουν παραστάσεις, να δουν αναλυτικές πληροφορίες, να επιλέξουν καθίσματα μέσω διαδραστικού seat map και να διαχειριστούν τις κρατήσεις τους, ενώ οι διαχειριστές (admins) εποπτεύουν χρήστες και layouts θεάτρων. Το backend βασίζεται σε Firebase Authentication & Cloud Firestore με persistence μέσω AsyncStorage.
 
 ---
 
 ## ✨ Χαρακτηριστικά
 
-- Ακρίβης email/password authentication με διαχείριση κατάστασης λογαριασμού (`active`/`blocked`).
+- Email/password authentication με διαχείριση κατάστασης λογαριασμού (`active`/`blocked`).
 - Εγγραφή νέων χρηστών με αυτόματη δημιουργία Firestore profile (ρόλος `user`).
 - Κατάλογος παραστάσεων με λεπτομερή στοιχεία, φίλτρα UI και CTA για κράτηση.
 - Οθόνη Show Details με κινηματογραφική αισθητική και contextual CTA.
@@ -257,7 +259,7 @@ npx expo start
 3. Δημιουργήστε collections `users`, `shows`, `reservations`.
 4. Αντιγράψτε τα credentials στο `firebase.js`.
 5. (Προαιρετικό) Ορίστε admin ρόλο χειροκίνητα (π.χ. `role: "admin"`) σε χρήστη για πρόσβαση στα admin panels.
-6. Θέστε Firestore Security Rules για περιορισμό πρόσβασης σύμφωνα με το data model.
+6. Εφαρμόστε τα Firestore Security Rules του αρχείου [`firestore.rules`](firestore.rules) (Firebase Console → Firestore → Rules, ή `firebase deploy --only firestore:rules`). Κάθε χρήστης δημιουργεί, αλλάζει και ακυρώνει μόνο τις δικές του κρατήσεις, ενώ ρόλους και layouts αλλάζουν μόνο οι admins.
 7. (Συνίσταται) Προσθέστε δείγματα παραστάσεων με `rows`/`columns` για να εμφανιστούν seat maps.
 
 ---

@@ -1,0 +1,52 @@
+rules_version = '2';
+
+// Firestore Security Rules for Theater App.
+// Deploy from the Firebase Console (Firestore > Rules) or with:
+//   firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // User profiles: each user sees their own profile, admins see and manage everyone.
+    match /users/{userId} {
+      allow read: if signedIn() && (request.auth.uid == userId || isAdmin());
+
+      // On registration a user can only create their own profile, as a normal active user.
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.role == 'user'
+        && request.resource.data.status == 'active';
+
+      // Only admins can change roles or block accounts, and never their own.
+      allow update: if isAdmin() && request.auth.uid != userId;
+      allow delete: if false;
+    }
+
+    // Shows: any signed-in user can browse, only admins edit layouts.
+    match /shows/{showId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // Reservations: signed-in users can read them (needed to mark taken seats on the seat map),
+    // but can only create, change or cancel their own.
+    match /reservations/{reservationId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'active';
+      allow update: if signedIn()
+        && (resource.data.userId == request.auth.uid || isAdmin())
+        && request.resource.data.userId == resource.data.userId;
+      allow delete: if false;
+    }
+  }
+}
